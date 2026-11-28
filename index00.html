@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر محمد للبرامج</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Tahoma, Arial;
+}
+
+body {
+    background: #f2f7f3;
+    color: #222;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px #0002;
+    text-align: center;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.login-box h2 {
+    color: #087f45;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    background: #087f45;
+    color: white;
+    font-size: 16px;
+}
+
+.login-box button {
+    width: 100%;
+}
+
+.register-btn {
+    background: #e8f5ec;
+    color: #087f45;
+    margin-top: 10px;
+}
+
+header {
+    background: #087f45;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header button {
+    background: white;
+    color: #087f45;
+    padding: 10px 16px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.welcome {
+    background: linear-gradient(135deg,#087f45,#18b76a);
+    color: white;
+    padding: 40px 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    margin-bottom: 15px;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #087f45;
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.card button {
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #087f45;
+    color: white;
+    margin-top: 40px;
+}
+
+.dark {
+    background: #151515;
+    color: white;
+}
+
+.dark .card,
+.dark .login-box {
+    background: #252525;
+    color: white;
+}
+
+.dark input {
+    background: #333;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .welcome {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحة تسجيل الدخول -->
+
+<section class="login-page" id="loginPage">
+
+<div class="login-box">
+
+<div class="logo">💻</div>
+
+<h2>متجر محمد للبرامج</h2>
+<p>مرحباً بك، سجل دخولك للمتابعة</p>
+
+<input type="text" id="username"
+placeholder="اسم المستخدم">
+
+<input type="password" id="password"
+placeholder="كلمة المرور">
+
+<button onclick="login()">تسجيل الدخول</button>
+
+<button class="register-btn"
+onclick="register()">إنشاء حساب جديد</button>
+
+</div>
+</section>
+
+<!-- واجهة المتجر -->
+
+<div id="store" class="hidden">
+
+<header>
+<h2>💻 متجر محمد للبرامج</h2>
+
+<div>
+<button onclick="toggleDark()">🌙 الوضع الليلي</button>
+<button onclick="logout()">تسجيل الخروج</button>
+</div>
+</header>
+
+<div class="container">
+
+<section class="welcome">
+<h1>أهلاً بك في متجر محمد 👋</h1>
+<p>اكتشف أفضل البرامج والتطبيقات.</p>
+</section>
+
+<input class="search" id="search"
+placeholder="🔍 ابحث عن برنامج..."
+oninput="searchProducts()">
+
+<h2 style="margin-bottom:20px">🛍️ أحدث البرامج</h2>
+
+<div class="products">
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>برنامج إدارة الهاتف</h3>
+<p>برنامج لإدارة ملفات الهاتف.</p>
+<div class="price">5000 دينار</div>
+<button onclick="buy('برنامج إدارة الهاتف')">شراء الآن</button>
+</div>
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>برنامج الكمبيوتر</h3>
+<p>أداة لتنظيم الأعمال.</p>
+<div class="price">10000 دينار</div>
+<button onclick="buy('برنامج الكمبيوتر')">شراء الآن</button>
+</div>
+
+<div class="card">
+<div class="icon">🎮</div>
+<h3>برنامج الألعاب</h3>
+<p>برنامج خاص بعشاق الألعاب.</p>
+<div class="price">7500 دينار</div>
+<button onclick="buy('برنامج الألعاب')">شراء الآن</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+جميع الحقوق محفوظة © 2026 - متجر محمد للبرامج
+</footer>
+
+</div>
+
+<script>
+
+// إنشاء حساب جديد
+function register() {
+
+let user = document.getElementById("username").value;
+let pass = document.getElementById("password").value;
+
+if(user === "" || pass === "") {
+    alert("يرجى إدخال اسم المستخدم وكلمة المرور");
+    return;
+}
+
+if(pass.length < 6) {
+    alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
+    return;
+}
+
+if(localStorage.getItem("user_" + user)) {
+    alert("اسم المستخدم موجود مسبقاً");
+    return;
+}
+
+localStorage.setItem("user_" + user, pass);
+
+alert("تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.");
+
+}
+
+// تسجيل الدخول
+function login() {
+
+let user = document.getElementById("username").value;
+let pass = document.getElementById("password").value;
+
+let saved = localStorage.getItem("user_" + user);
+
+if(saved && saved === pass) {
+
+localStorage.setItem("currentUser", user);
+
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("store").classList.remove("hidden");
+
+} else {
+alert("اسم المستخدم أو كلمة المرور غير صحيحة");
+}
+
+}
+
+// تسجيل الخروج
+function logout() {
+
+localStorage.removeItem("currentUser");
+
+document.getElementById("store").classList.add("hidden");
+document.getElementById("loginPage").classList.remove("hidden");
+
+}
+
+// البحث
+function searchProducts() {
+
+let value = document.getElementById("search").value;
+let cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+card.style.display =
+card.innerText.includes(value) ? "block" : "none";
+});
+
+}
+
+// الوضع الليلي
+function toggleDark() {
+document.body.classList.toggle("dark");
+}
+
+// الشراء التجريبي
+function buy(name) {
+alert("لقد اخترت شراء: " + name +
+"\nسيتم إضافة نظام الدفع لاحقاً.");
+}
+
+// إبقاء المستخدم مسجلاً عند تحديث الصفحة
+if(localStorage.getItem("currentUser")) {
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("store").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
